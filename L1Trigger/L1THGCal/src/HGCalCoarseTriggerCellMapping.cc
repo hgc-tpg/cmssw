@@ -165,7 +165,10 @@ std::vector<uint32_t> HGCalCoarseTriggerCellMapping::getConstituentTriggerCells(
         unsigned outid = (ctcId & kHGCalScinCellMaskInv_) |
                          (((tc_ieta + 1) << HGCScintillatorDetId::kHGCalRadiusOffset) | (prime.iphi() + 1));
 
-        if (triggerTools_.getTriggerGeometry()->validTriggerCell(outid)) {
+        // Check TC validity and only keep TCs that are in the correct module
+        unsigned tcmodeta =
+            HGCalTriggerModuleDetId(triggerTools_.getTriggerGeometry()->getModuleFromTriggerCell(outid)).eta();
+        if (triggerTools_.getTriggerGeometry()->validTriggerCell(outid) && tcmodeta == modeta) {
           output_ids.emplace_back(outid);
         }
       }

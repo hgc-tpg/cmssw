@@ -212,6 +212,12 @@ void HGCalTriggerGeoTesterTriggerCells::check(const HGCalTriggerGeoTesterEventSe
     if (std::find(tcs.begin(), tcs.end(), tcid) == tcs.end()) {
       errors_.fill(HGCalTriggerGeoTesterErrors::MissingTCInSTC, tcid);
     }
+    for (const auto tc : tcs) {
+      if (superTCmapping_.getCoarseTriggerCellId(tc) != ctcid) {
+        errors_.fill(HGCalTriggerGeoTesterErrors::InconsistentTCsInSTC, tcid);
+        break;
+      }
+    }
   }
 }
 
