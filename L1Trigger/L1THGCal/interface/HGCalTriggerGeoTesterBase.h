@@ -34,7 +34,9 @@ public:
     MissingModuleInStage1FPGA,
     InvalidModuleInStage1FPGA,
     MissingStage1InStage2FPGA,
-    InvalidStage1InStage2FPGA
+    InvalidStage1InStage2FPGA,
+    MissingTCInSTC,
+    InconsistentTCsInSTC
   };
   static const std::unordered_map<ErrorCode, std::string> messages;
 
